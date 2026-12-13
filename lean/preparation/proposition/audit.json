@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原文 n > n₀ 可取 N = max(1, ⌊n₀⌋ + 1)。反向取 n₀ = N − 1。A > 0 已足以覆盖任意大的目标下界。",
+      "clause": "threshold-and-sample-size",
+      "conclusion": "对每个正阈值都能选取一个共同的比例和样本阈值，保证整个节点与多项式命题在此阈值以后成立。",
+      "definitions": "A 和 ε 是实数。N 和 n 由不等式限制在正整数范围内，所以改用自然数类型等价。",
+      "dependencies": "阈值写法仅用自然数的序关系和实数下界。N 的量化位置保证其无需从节点、数据或多项式回推。",
+      "hypotheses": "0 < A 作为外层条件，0 < ε 和 1 ≤ N 是所选见证必须满足的条件。N ≤ n 是每次应用的条件。",
+      "nonvacuity": "对任意正整数 N，n = N 便进入后续量化，且任意更大的自然数也进入，样本范围始终非空。",
+      "quantifiers": "先任取实数 A，再选 ε 和 N，随后要求所有 n ≥ N 同时满足。两项选择对后来出现的节点组统一。",
+      "scope_and_credit": "两版题面都保留了 Erdős 原刊第 72 页的充分大 n 条件。此处只要求阈值存在，Yang 式（2.3）另给出显式量级。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时严格单调条件自动成立，同时保留区间端点的取值。n ≥ 2 时相等节点明确落在条件之外。",
+      "clause": "ordered-distinct-nodes",
+      "conclusion": "每一组满足区间和严格递增条件的节点都应有有效插值数据，实例无需满足均匀分布或最小间距的附加条件。",
+      "definitions": "Fin n 的自然顺序对应印本的 n 个按序下标，Set.Icc 约束每个节点的实值，取底层值后施加 StrictMono。",
+      "dependencies": "依赖 Fin n 的有限线性序与闭区间子类型。把一组互异节点排序并同步重标数据后，可保持精确匹配数。",
+      "hypotheses": "弱端点界允许 −1 和 1。严格递增比较排除了重复节点，并与英题面 distinct nodes in increasing order 一致。",
+      "nonvacuity": "例如实值 xᵢ = −1 + 2(i + 1)/(n + 1)，以零起始下标取遍 Fin n，可给每个正 n 构造合格节点。",
+      "quantifiers": "每个合格 n 下全称量化节点映射 x，随后才选数据 y。改变节点允许改变数据，所选 ε 和 N 仍然适用。",
+      "scope_and_credit": "印本明确写 x₁ < ⋯ < xₙ。索引重述及固定 Formal Conjectures 声明允许重复节点，Yang 的定理也覆盖该扩大范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常值数据和端点数据均在量化域内。Yang 的 ±1 符号数据是这个存在量词可用的特定见证。",
+      "clause": "data-choice",
+      "conclusion": "所选数据必须同时迫使所有满足后两个条件的多项式给出大范数。只为某一个插值多项式定数据无法满足这个量词。",
+      "definitions": "数据用同一个有限指标集上的实闭区间映射表示。多项式由 Polynomial ℝ 实例化，评估得到实数。",
+      "dependencies": "插值的存在性依赖前一条的节点互异和同下标配对。Lean 以多项式求值表达配对，无需在目标中选择某一插值算子。",
+      "hypotheses": "数据值满足 −1 ≤ yᵢ ≤ 1，可取任意实值并允许相等。要求互异的是节点 x 而非数据值。",
+      "nonvacuity": "任意数据在互异节点上都有实 Lagrange 插值多项式，其次数至多 n−1。故对所选 y 至少有一个多项式通过后续两个条件。",
+      "quantifiers": "每组 x 各选一组 y，且固定该组 y 后，全称量化实多项式 P。具体 P 无权改变已经选定的插值数据。",
+      "scope_and_credit": "原刊以 |yᵢ|≤1 允许整段实区间。Yang 取符号即可给出存在见证，并将多项式范围扩到复系数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实上界为整数时排除次数恰等于它的 P。零多项式的 natDegree 为零，在 ε > 0 且 n ≥ 1 下通过次数前件，与通常次数约定一致。",
+      "clause": "strict-degree-bound",
+      "conclusion": "每个次数处在严格上界内且匹配数达到下界的 P 都必须满足范数条件。卡在次数上界的 P 可不参与。",
+      "definitions": "P.natDegree 为自然数值，显式转为实数，使它可直接与非整数的 (1 + ε)n 比较。",
+      "dependencies": "次数按 Mathlib 自然次数表示，比较使用实数强制转换。其有效边界依赖外层 n ≥ 1 与 ε > 0。",
+      "hypotheses": "Lean 与两版题面的次数上界都使用严格小于。次数条件与下一条精确匹配数条件必须同时成立。",
+      "nonvacuity": "任意允许数据的 Lagrange 多项式次数至多 n−1，且 n−1 < (1 + ε)n，所以该条件保留实际可拟合的多项式。",
+      "quantifiers": "对固定 n、ε、x、y 的每个 P 分别检查次数，条件以前件形式限制全称多项式；没有预先选定一个次数 m。",
+      "scope_and_credit": "Erdős 第 72 页原文为 m < (1 + ε)n。Yang 的 (2.5) 允许等于上界，故能覆盖且强于本项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "匹配数为整数，非整数阈值效果等于其上取整。阈值为整数时允许恰好达到，等价于失配数不超过 εn。",
+      "clause": "exact-match-count",
+      "conclusion": "匹配下界取非严格比较，满足次数条件又达到这个下界的多项式进入大范数结论。",
+      "definitions": "Finset.univ 枚举 Fin n，filter 保留恰好满足精确实数等式的下标，card 的结果转为实数比较。",
+      "dependencies": "Lean 用文件起始处的局部 Classical.decEq ℝ 决定精确等式，并按下标应用有限集计数。",
+      "hypotheses": "要求匹配数大于等于实阈值 (1−ε)n。中英文均用精确相等和至少，未引入非零逐点容差。",
+      "nonvacuity": "所有 n 个下标都命中时，匹配数显然达到阈值。给定互异节点，Lagrange 插值对任何 y 均可实现全命中。",
+      "quantifiers": "固定 P 后对所有 n 个下标逐个判定等式。容许的匹配子集可以随 P 改变，数据 y 则先于 P 选定。",
+      "scope_and_credit": "原刊明确用 values of i 计数。Yang (2.5) 取误差容忍度为零后，误差不超过零与精确相等完全等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 ε ≥ 1，零多项式通过次数前件，匹配下界亦自动成立，而 |0| 无法超过 A > 0。成功见证必落在 0 < ε < 1。",
+      "clause": "shared-epsilon",
+      "conclusion": "该命题要求找到两种放宽同时为正时的障碍。精确插值结果单独只限制全匹配，无法给出联合放宽的结论。",
+      "definitions": "次数上限中的额外量是 εn。匹配条件中的 n−εn 等价于允许比率 ε 的失配下标数。",
+      "dependencies": "该对应依赖有限全集恰有 n 个指标。两个表达式共享实数参数，避免独立选择两个宽限或自动做取整。",
+      "hypotheses": "缩小正 ε 同时缩小允许的次数并提高最低匹配数。原有见证 y 对更严格的两个前件仍可沿用。",
+      "nonvacuity": "合格区间含正参数，Yang 实际选择 ε = 1/(8k²)。任何正 ε 下都仍有原始 n 点插值多项式可供检验。",
+      "quantifiers": "同一个外层存在量化的 ε 在两个前件中使用。ε 可以依赖 A，但在整个充分大规模范围和所有节点组上固定。",
+      "scope_and_credit": "Erdős 原句在两处都写同一 ε。Yang 第 4 节先给分别控制的推论，再在定理 2.1 中为两处选同一个比例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点可以见证结论。最大值恰等于 A 时无见证，恰好对应原题严格不等式给出的反面边界。",
+      "clause": "strict-uniform-norm",
+      "conclusion": "若最大值超过 A，取达到最大值的点即可。若存在一点绝对值超过 A，最大值至少同样大，因而也严格超过 A。",
+      "definitions": "P.eval z 是实多项式在实数 z 上的值。连续函数 |P| 在非空紧闭区间达到最大值。",
+      "dependencies": "对应使用多项式及绝对值的连续性和闭区间的紧性。它只改变结论的表示，不改变依赖关系或允许的点。",
+      "hypotheses": "要求 z 在包含端点的原区间内，且绝对值严格超过 A。合格测试已由前两个蕴含前件限定。",
+      "nonvacuity": "闭区间至少含零，取最大值不存在空集问题。在互异节点上也至少有一个满足次数和匹配条件的 P 要验证此结论。",
+      "quantifiers": "见证点 z 在合格 P 之后选取，可以依赖 P。原文对每个 P 要求最大值超过 A，因此允许不同 P 在不同点达标。",
+      "scope_and_credit": "印本和两种冻结语言均用原区间上的最大绝对值。Yang 的一致范数下界直接给出这一肯定方向，证明验证须由题仓回执确认。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02784116a7e1cef6ac7c8e39674398646c03158be5b0892df22ba3348eb4ef2b",
+  "repository": "lean4human/L4H-20261213-222416-3FEE-RobustPolynomialInterpolationForcesLargeNorm",
+  "reviewer_operation": "site-review-tz3wTaN4mga-t9QWi2LyIF9jq23e6ouTCsx8ARIJ6_k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐读原刊扫描的第 1、8 页核对 1968 年卷期和原句。第 72 页印本在定理 4 后把完整稳健插值断言写成猜想，依次给出 A、ε、充分大的 n、互异节点、存在数据和所有合格多项式。定理 4 只对每组采样点给出一个在节点处有界、全区间范数很大的多项式。末句 m=n 是作者当时报告的未证特例。冻结 Prop 保留完整正向命题，否定也能判定同一原问。后续 Yang 的定理 2.1 给出肯定答案，因此原文分类仍是 conjecture 和 open-question，完整书面解答按后续独立引文登记。",
+  "source_digest": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4",
+  "target_id": "proposition"
+}

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $A>0$, there exist $\\varepsilon>0$ and an integer $N\\ge 1$ such that the following holds for every integer $n\\ge N$.",
+      "id": "threshold-and-sample-size",
+      "lean_fragment": "∀ A : ℝ, 0 < A →\n  ∃ ε : ℝ, 0 < ε ∧\n    ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "节点满足 $-1\\le x_1<\\cdots<x_n\\le 1$。",
+      "id": "ordered-distinct-nodes",
+      "lean_fragment": "∀ x : Fin n → Set.Icc (-1 : ℝ) 1,\n          StrictMono (fun i => (x i : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one can choose real values $y_1,\\ldots,y_n\\in[-1,1]$ so that every real polynomial $P$",
+      "id": "data-choice",
+      "lean_fragment": "∃ y : Fin n → Set.Icc (-1 : ℝ) 1,\n            ∀ P : Polynomial ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个次数严格小于 $(1+\\varepsilon)n$",
+      "id": "strict-degree-bound",
+      "lean_fragment": "(P.natDegree : ℝ) < (1 + ε) * (n : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that satisfies $P(x_i)=y_i$ for at least $(1-\\varepsilon)n$ indices",
+      "id": "exact-match-count",
+      "lean_fragment": "((Finset.univ.filter (fun i => P.eval (x i : ℝ) = (y i : ℝ))).card : ℝ) ≥\n                (1 - ε) * (n : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "次数上限与允许遗漏的数据量由同一个 $\\varepsilon$ 控制。",
+      "id": "shared-epsilon",
+      "lean_fragment": "(P.natDegree : ℝ) < (1 + ε) * (n : ℝ) →\n              ((Finset.univ.filter (fun i => P.eval (x i : ℝ) = (y i : ℝ))).card : ℝ) ≥\n                (1 - ε) * (n : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都满足\n$$\\max_{x\\in[-1,1]}|P(x)|>A.$$",
+      "id": "strict-uniform-norm",
+      "lean_fragment": "∃ z ∈ Set.Icc (-1 : ℝ) 1, |P.eval z| > A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b3e202a2502549410eef54c76917c7367feb863a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the original distinct-node assertion. A verified proof would establish the uniform obstruction for every ordered configuration of distinct nodes under the shared allowance for degree and omissions.",
+      "credit": "Paul Erdős proposed the distinct-node conjecture in his 1968 paper. An unsigned draft posted by Przemek Chojecki in April 2026 gives a qualitative proof. Jia-Qi Yang gives a quantitative proof in Theorem 2.1 of his September 2026 preprint.",
+      "motivation": "Prescribing values at interpolation nodes can force a polynomial to grow between them. Erdős asked whether the obstruction survives both a small surplus in degree and the omission of a small fraction of the data.",
+      "statement": "For every $A>0$, there exist $\\varepsilon>0$ and an integer $N\\ge 1$ such that the following holds for every integer $n\\ge N$. For any $n$ distinct nodes in increasing order in $[-1,1]$, one can choose real values $y_1,\\ldots,y_n\\in[-1,1]$ so that every real polynomial $P$ of degree strictly less than $(1+\\varepsilon)n$ that satisfies $P(x_i)=y_i$ for at least $(1-\\varepsilon)n$ indices obeys\n$$\\max_{x\\in[-1,1]}|P(x)|>A.$$",
+      "title": "Erdős Problem 1133 on Robust Polynomial Interpolation"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题保留了原问的互异节点条件与量词依赖。经验证的证明将确认，对任意一组有序互异节点，都能选出数据，在同一宽限控制额外次数和遗漏比例时迫使多项式具有大一致范数。",
+      "credit": "Paul Erdős 在 1968 年提出互异节点猜想。Przemek Chojecki 于 2026 年 4 月发布了一份给出定性证明的未署名草稿。杨佳奇在同年 9 月的预印本定理 2.1 中给出定量证明。",
+      "motivation": "给定插值节点上的取值，可以迫使多项式在区间上出现很大的绝对值。Erdős 问的是，当多项式可以多用一些次数并漏掉少量数据时，这一现象是否仍然成立。",
+      "statement": "对每个 $A>0$，都存在 $\\varepsilon>0$ 和整数 $N\\ge 1$，使得对每个整数 $n\\ge N$，结论如下。任取 $[-1,1]$ 中按递增顺序排列的 $n$ 个互异节点，都可以选取实数 $y_1,\\ldots,y_n\\in[-1,1]$，使得每个次数严格小于 $(1+\\varepsilon)n$、并且在至少 $(1-\\varepsilon)n$ 个下标处满足 $P(x_i)=y_i$ 的实系数多项式 $P$ 都满足\n$$\\max_{x\\in[-1,1]}|P(x)|>A.$$",
+      "title": "Erdős 第 1133 题：稳健多项式插值"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-222416-3FEE-RobustPolynomialInterpolationForcesLargeNorm",
+  "review_scope": {
+    "boundary_cases": "保留端点 −1 与 1，排除重复节点。次数上界和范数下界严格，匹配下界容许等号。n ≥ 1 时零多项式的 natDegree 约定与原次数前件相容。ε ≥ 1 时零多项式排除该参数成为成功见证。",
+    "correspondence": {
+      "conclusion": "任一合格 P 的最大绝对值严格超过 A，等价于在同一闭区间中存在一个点使绝对值严格超过 A。",
+      "correspondence": "阈值 n > n₀ 改写为 n ≥ N。严格递增、闭端点、同一个 ε、实系数及按下标精确计数，在中英稿和 Lean 中均可逐项对应。",
+      "definitions": "Fin n 是 n 个下标。节点和数据均在实闭区间。次数用转为实数的 natDegree 表示，匹配用满足求值等式的指标基数表示。",
+      "hypotheses": "A > 0。存在正 ε 和正整数阈值，随后 n 充分大且节点互异递增。实多项式必须同时满足严格次数上界和非严格精确匹配下界。",
+      "reviewer": "site-review-tz3wTaN4mga-t9QWi2LyIF9jq23e6ouTCsx8ARIJ6_k",
+      "scope": "条目是原版互异节点猜想的整项。后续文献解答该项并扩展到重复节点和复系数。Chebyshev–Lobatto 网格的精确渐近系数及一般节点的最优系数属于后续研究范围。",
+      "source_statement": "Paul Erdős，Mathematica (Cluj) 10 (33) 第 1 期，1968 年，印本第 72 页，扫描第 8 页，定理 4 后以 Probably the following result also holds 开头的完整猜想段。"
+    },
+    "dependencies": "目标文件仅导入 Mathlib 并定义闭合 Prop，局部经典等式判定供过滤使用。教材中的紧区间最大值与插值事实分别用于说明结论等价性和前件非空。书面解答依赖另列在引文核对中。",
+    "domains": "A 和 ε 遍历正实数，N 和 n 进入正整数范围。x 与 y 均为 Fin n 到实闭区间的映射，x 严格递增。P 为实系数多项式，结论点 z 位于同一实闭区间。",
+    "nonvacuity": "每个正 n 都有严格递增的区间内节点。任取数据，互异节点上的 Lagrange 插值次数至多 n−1 并匹配全部 n 个下标，所以多项式条件可实际满足。",
+    "preparer": "site-publication-b3e202a2502549410eef54c76917c7367feb863a",
+    "reviewer": "site-review-tz3wTaN4mga-t9QWi2LyIF9jq23e6ouTCsx8ARIJ6_k",
+    "source_sha256": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4",
+    "target_digest": "970157c34c50cd346756a133215d9b18ffb7b40121427a83516b77b2571729d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Mathematica (Cluj), volume 10 (33), no. 1 (1968), p. 72, conjecture beginning “Probably the following result also holds”, after Theorem 4.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the distinct-node conjecture. The unsigned April 2026 draft posted by Przemek Chojecki gives a qualitative proof. Jia-Qi Yang gives a full quantitative proof in arXiv:2609.14769v1, Theorem 2.1, including the exact-interpolation case.",
+    "revision": "b3e202a2502549410eef54c76917c7367feb863a",
+    "sha256": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4"
+  },
+  "source_digest": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4",
+  "sources": {
+    "README.md": {
+      "sha256": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nletI : DecidableEq ℝ := Classical.decEq ℝ\n∀ A : ℝ, 0 < A →\n  ∃ ε : ℝ, 0 < ε ∧\n    ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        ∀ x : Fin n → Set.Icc (-1 : ℝ) 1,\n          StrictMono (fun i => (x i : ℝ)) →\n          ∃ y : Fin n → Set.Icc (-1 : ℝ) 1,\n            ∀ P : Polynomial ℝ,\n              (P.natDegree : ℝ) < (1 + ε) * (n : ℝ) →\n              ((Finset.univ.filter (fun i => P.eval (x i : ℝ) = (y i : ℝ))).card : ℝ) ≥\n                (1 - ε) * (n : ℝ) →\n              ∃ z ∈ Set.Icc (-1 : ℝ) 1, |P.eval z| > A\n)\n",
+    "state": "preparing",
+    "target_digest": "970157c34c50cd346756a133215d9b18ffb7b40121427a83516b77b2571729d2"
+  },
+  "target_id": "proposition"
+}

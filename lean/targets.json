@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "970157c34c50cd346756a133215d9b18ffb7b40121427a83516b77b2571729d2",
-      "source": {
-        "revision": "b3e202a2502549410eef54c76917c7367feb863a",
-        "path": "README.md",
-        "sha256": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Mathematica (Cluj), volume 10 (33), no. 1 (1968), p. 72, conjecture beginning “Probably the following result also holds”, after Theorem 4.",
-        "prior_credit": "Paul Erdős proposed the distinct-node conjecture. The unsigned April 2026 draft posted by Przemek Chojecki gives a qualitative proof. Jia-Qi Yang gives a full quantitative proof in arXiv:2609.14769v1, Theorem 2.1, including the exact-interpolation case."
-      },
       "reading": {
         "en": {
           "statement": "For every $A>0$, there exist $\\varepsilon>0$ and an integer $N\\ge 1$ such that the following holds for every integer $n\\ge N$. For any $n$ distinct nodes in increasing order in $[-1,1]$, one can choose real values $y_1,\\ldots,y_n\\in[-1,1]$ so that every real polynomial $P$ of degree strictly less than $(1+\\varepsilon)n$ that satisfies $P(x_i)=y_i$ for at least $(1-\\varepsilon)n$ indices obeys\n$$\\max_{x\\in[-1,1]}|P(x)|>A.$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 1133 题：稳健多项式插值",
           "value": "形式化该猜想可验证一个统一的比例界限。只要多项式的额外次数与遗漏的插值数据都受该比例限制，任意互异节点组上就存在迫使这类多项式具有大一致范数的数据。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "保留端点 −1 与 1，排除重复节点。次数上界和范数下界严格，匹配下界容许等号。n ≥ 1 时零多项式的 natDegree 约定与原次数前件相容。ε ≥ 1 时零多项式排除该参数成为成功见证。",
+        "correspondence": {
+          "conclusion": "任一合格 P 的最大绝对值严格超过 A，等价于在同一闭区间中存在一个点使绝对值严格超过 A。",
+          "correspondence": "阈值 n > n₀ 改写为 n ≥ N。严格递增、闭端点、同一个 ε、实系数及按下标精确计数，在中英稿和 Lean 中均可逐项对应。",
+          "definitions": "Fin n 是 n 个下标。节点和数据均在实闭区间。次数用转为实数的 natDegree 表示，匹配用满足求值等式的指标基数表示。",
+          "hypotheses": "A > 0。存在正 ε 和正整数阈值，随后 n 充分大且节点互异递增。实多项式必须同时满足严格次数上界和非严格精确匹配下界。",
+          "reviewer": "site-review-tz3wTaN4mga-t9QWi2LyIF9jq23e6ouTCsx8ARIJ6_k",
+          "scope": "条目是原版互异节点猜想的整项。后续文献解答该项并扩展到重复节点和复系数。Chebyshev–Lobatto 网格的精确渐近系数及一般节点的最优系数属于后续研究范围。",
+          "source_statement": "Paul Erdős，Mathematica (Cluj) 10 (33) 第 1 期，1968 年，印本第 72 页，扫描第 8 页，定理 4 后以 Probably the following result also holds 开头的完整猜想段。"
+        },
+        "dependencies": "目标文件仅导入 Mathlib 并定义闭合 Prop，局部经典等式判定供过滤使用。教材中的紧区间最大值与插值事实分别用于说明结论等价性和前件非空。书面解答依赖另列在引文核对中。",
+        "domains": "A 和 ε 遍历正实数，N 和 n 进入正整数范围。x 与 y 均为 Fin n 到实闭区间的映射，x 严格递增。P 为实系数多项式，结论点 z 位于同一实闭区间。",
+        "evidence": {
+          "audit_sha256": "3cac5fe9d805a122ea1b902f3f0efd9669ba4dfe3956c62923dcd62cbe731e87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02784116a7e1cef6ac7c8e39674398646c03158be5b0892df22ba3348eb4ef2b"
+        },
+        "nonvacuity": "每个正 n 都有严格递增的区间内节点。任取数据，互异节点上的 Lagrange 插值次数至多 n−1 并匹配全部 n 个下标，所以多项式条件可实际满足。",
+        "preparer": "site-publication-b3e202a2502549410eef54c76917c7367feb863a",
+        "reviewer": "site-review-tz3wTaN4mga-t9QWi2LyIF9jq23e6ouTCsx8ARIJ6_k",
+        "source_sha256": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4",
+        "target_digest": "970157c34c50cd346756a133215d9b18ffb7b40121427a83516b77b2571729d2"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Mathematica (Cluj), volume 10 (33), no. 1 (1968), p. 72, conjecture beginning “Probably the following result also holds”, after Theorem 4.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the distinct-node conjecture. The unsigned April 2026 draft posted by Przemek Chojecki gives a qualitative proof. Jia-Qi Yang gives a full quantitative proof in arXiv:2609.14769v1, Theorem 2.1, including the exact-interpolation case.",
+        "revision": "b3e202a2502549410eef54c76917c7367feb863a",
+        "sha256": "d71b3c506a2a1c6b573107c3fbfd2154eaabeaa1eba248d885a83d29797e92f4"
+      },
+      "state": "ready",
+      "target_digest": "970157c34c50cd346756a133215d9b18ffb7b40121427a83516b77b2571729d2"
     }
   }
 }

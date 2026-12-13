@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-222416-3FEE-RobustPolynomialInterpolationForcesLargeNorm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "970157c34c50cd346756a133215d9b18ffb7b40121427a83516b77b2571729d2",
+      "source": {
+        "revision": "606e795851412555bf0b23ebb987a8d21a59ddc7",
+        "path": "README.md",
+        "sha256": "62a158e993b2adb4fe9d69e526efd6ab0b71447656bcae436b3e584b4f2cd669",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Mathematica (Cluj), volume 10 (33), no. 1 (1968), p. 72, conjecture beginning “Probably the following result also holds”, after Theorem 4.",
+        "prior_credit": "Paul Erdős proposed the distinct-node conjecture. The unsigned April 2026 draft posted by Przemek Chojecki gives a qualitative proof. Jia-Qi Yang gives a full quantitative proof in arXiv:2609.14769v1, Theorem 2.1, including the exact-interpolation case."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $A>0$, there exist $\\varepsilon>0$ and an integer $N\\ge 1$ such that the following holds for every integer $n\\ge N$. For any $n$ distinct nodes in increasing order in $[-1,1]$, one can choose real values $y_1,\\ldots,y_n\\in[-1,1]$ so that every real polynomial $P$ of degree strictly less than $(1+\\varepsilon)n$ that satisfies $P(x_i)=y_i$ for at least $(1-\\varepsilon)n$ indices obeys\n$$\\max_{x\\in[-1,1]}|P(x)|>A.$$",
+          "title": "Erdős Problem 1133 on Robust Polynomial Interpolation",
+          "value": "Formalizing this conjecture verifies that the same tolerance for degree surplus and omitted data forces a large uniform norm for any configuration of distinct nodes."
+        },
+        "zh": {
+          "statement": "对每个 $A>0$，都存在 $\\varepsilon>0$ 和整数 $N\\ge 1$，使得对每个整数 $n\\ge N$，结论如下。任取 $[-1,1]$ 中按递增顺序排列的 $n$ 个互异节点，都可以选取实数 $y_1,\\ldots,y_n\\in[-1,1]$，使得每个次数严格小于 $(1+\\varepsilon)n$、并且在至少 $(1-\\varepsilon)n$ 个下标处满足 $P(x_i)=y_i$ 的实系数多项式 $P$ 都满足\n$$\\max_{x\\in[-1,1]}|P(x)|>A.$$",
+          "title": "Erdős 第 1133 题：稳健多项式插值",
+          "value": "形式化该猜想可验证一个统一的比例界限。只要多项式的额外次数与遗漏的插值数据都受该比例限制，任意互异节点组上就存在迫使这类多项式具有大一致范数的数据。"
+        }
+      }
+    }
+  }
 }
